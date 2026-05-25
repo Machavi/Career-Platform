@@ -1,7 +1,7 @@
 ﻿from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
-from app.api.v1.routes import auth, cv, chat, jobs, courses
+from app.api.v1.routes import auth, cv, chat, jobs, courses, pdf
 
 app = FastAPI(
     title='Career Platform API',
@@ -17,6 +17,7 @@ app.add_middleware(
     allow_headers=['*'],
 )
 
+app.include_router(pdf.router, prefix="/api/v1/pdf", tags=["pdf"])
 app.include_router(auth.router, prefix='/api/v1/auth', tags=['auth'])
 app.include_router(cv.router, prefix='/api/v1/cv', tags=['cv'])
 app.include_router(chat.router, prefix='/api/v1/chat', tags=['chat'])

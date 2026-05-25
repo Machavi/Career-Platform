@@ -1,14 +1,17 @@
-﻿import axios from 'axios';
+﻿import axios from "axios";
+import { supabase } from "./supabase";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000',
-  withCredentials: true,
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1",
 });
 
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('access_token');
-  if (token) {
-    config.headers.Authorization = Bearer ;
+// Attach the Supabase JWT to every request automatically
+api.interceptors.request.use(async (config) => {
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  if (session?.access_token) {
+    config.headers.Authorization = `Bearer ${session.access_token}`;
   }
   return config;
 });
